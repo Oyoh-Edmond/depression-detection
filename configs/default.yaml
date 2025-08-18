@@ -1,0 +1,19 @@
+seed: 1337
+cv_folds: 3
+use_groups: true    # if 'speaker' column exists, use GroupKFold
+model:
+  type: "logreg"     # "logreg" or "gb"
+  logreg:
+    C: 1.0
+    max_iter: 2000
+  gb:
+    n_estimators: 400
+    learning_rate: 0.05
+    max_depth: 3
+features:
+  sr: 16000
+  n_mfcc: 13
+  n_mels: 64
+  hop_length: 512
+  n_fft: 1024
+  top_db: 60

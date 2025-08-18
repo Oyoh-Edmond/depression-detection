@@ -1,0 +1,5 @@
+audio_file,Probability,Prediction,timestamp
+.gradio\flagged\audio_file\693b6a4bce12c40690be\Recording.m4a,"{""label"": ""Depressed"", ""confidences"": [{""label"": ""Depressed"", ""confidence"": 1.0}, {""label"": ""Not Depressed"", ""confidence"": 0.0}]}",Depressed,2025-08-13 16:15:34.740000
+.gradio\flagged\audio_file\f2bc461fb249c6ec5d0e\sample2.wav,"{""label"": ""Depressed"", ""confidences"": [{""label"": ""Depressed"", ""confidence"": 0.9999999999995755}, {""label"": ""Not Depressed"", ""confidence"": 4.2454928461665986e-13}]}",Depressed,2025-08-13 16:40:50.394907
+.gradio\flagged\audio_file\d7d5e22785809918f446\audio.wav,"{""label"": ""Depressed"", ""confidences"": [{""label"": ""Depressed"", ""confidence"": 0.9999999995418931}, {""label"": ""Not Depressed"", ""confidence"": 4.5810688575897984e-10}]}",Depressed,2025-08-13 21:14:07.802551
+.gradio\flagged\audio_file\da23cde54adb6fbcb8cb\audio.wav,"{""label"": ""Depressed"", ""confidences"": [{""label"": ""Depressed"", ""confidence"": 1.0}, {""label"": ""Not Depressed"", ""confidence"": 0.0}]}",Depressed,2025-08-14 16:06:13.818117

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depvoice"
+version = "0.1.0"
+description = "Baseline audio feature pipeline for voice-based depression risk screening (research only)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name="Your Name", email="you@example.com"}]
+license = {text = "MIT"}
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
