@@ -1,43 +1,70 @@
-# Byte-compiled / optimized / DLL files
+# ---- Python basics ----
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Distribution / packaging
-.Python
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Packaging / build
 build/
-develop-eggs/
 dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
+wheels/
 *.egg-info/
-.installed.cfg
 *.egg
+MANIFEST
 
-# Virtual environments
-.env
-.venv
-env/
-venv/
-ENV/
+# Caches / tooling
+.mypy_cache/
+.pytest_cache/
+.coverage*
+.hypothesis/
+.tox/
+.nox/
+.ruff_cache/
+.pylint.d/
 
 # Jupyter
-.ipynb_checkpoints
+.ipynb_checkpoints/
 
-# Pytest
-.pytest_cache/
+# Logs
+*.log
+logs/
 
-# My caches
-.cache/
+# OS junk
 .DS_Store
+Thumbs.db
+desktop.ini
 
-# Project
-artifacts/
-data/
-!.gitkeep
+# Editors / IDEs
+.vscode/
+.idea/
+*.iml
+
+# ---- Project specifics ----
+# Trained artifacts & models (generated)
+artifacts/**
+!artifacts/.gitkeep
+
+# Audio datasets (keep CSV labels but ignore audio files)
+data/**/
+data/**/*.wav
+data/**/*.mp3
+data/**/*.flac
+data/**/*.m4a
+data/**/*.ogg
+# If you want to keep label CSVs, unignore them:
+!data/*.csv
+
+# Temporary / misc
+tmp/
+temp/
+**/__temp__/
+**/.cache/

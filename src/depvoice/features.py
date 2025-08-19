@@ -1,95 +1,40 @@
-import sys
-
-from pathlib import Path
-
-import joblib
-
+import librosa
 import numpy as np
 
-import librosa
+def load_audio(file_path, sr=16000):
+    """
+    Load an audio file and return the waveform and sample rate.
+    """
+    y, sr = librosa.load(file_path, sr=sr)
+    return y, sr
 
-import argparse
+def extract_features(audio_path, config, sr=16000):
+    """
+    Extract MFCC features from audio and return as a dict.
+    """
+    # Load audio
+    y, sr = load_audio(audio_path, sr=sr)
 
-import yaml
- 
-# --- Ensure project root is in PYTHONPATH ---
+    # Read feature config safely
+    n_mfcc = int(config.get("n_mfcc", 13))
+    n_mels = int(config.get("n_mels", 64))
+    hop_length = int(config.get("hop_length", 512))
+    n_fft = int(config.get("n_fft", 1024))
+    top_db = int(config.get("top_db", 60))
 
-ROOT = Path(__file__).resolve().parent.parent
+    # Compute MFCCs
+    mfcc = librosa.feature.mfcc(
+        y=y,
+        sr=sr,
+        n_mfcc=n_mfcc,
+        hop_length=hop_length,
+        n_fft=n_fft
+    )
 
-SRC = ROOT / "src"
- 
-if str(ROOT) not in sys.path:
+    # Take mean over time
+    feats = np.mean(mfcc, axis=1)
 
-    sys.path.insert(0, str(ROOT))
+    # Convert to dict with feature names
+    feat_dict = {f"mfcc_{i}": float(feats[i]) for i in range(len(feats))}
 
-if str(SRC) not in sys.path:
-
-    sys.path.insert(0, str(SRC))
- 
-# Import from depvoice
-
-from depvoice.features import extract_features
- 
-def load_model(artifacts_path):
-
-    """Load model and scaler from artifacts folder"""
-
-    model = joblib.load(Path(artifacts_path) / "model.pkl")
-
-    scaler = joblib.load(Path(artifacts_path) / "scaler.pkl")
-
-    return model, scaler
- 
-def predict(audio_file, config_path, artifacts_path):
-
-    """Predict class from audio file"""
-
-    # load configs
-
-    with open(config_path, "r") as f:
-
-        config = yaml.safe_load(f)
- 
-    # load audio
-
-    y, sr = librosa.load(audio_file, sr=config.get("sample_rate", 16000))
- 
-    # extract features (✅ FIX: no config passed)
-
-    feats = extract_features(y, sr)
-
-    feats = feats.reshape(1, -1)  # make 2D for sklearn
- 
-    # load model + scaler
-
-    model, scaler = load_model(artifacts_path)
-
-    feats = scaler.transform(feats)
- 
-    # predict
-
-    pred = model.predict(feats)[0]
-
-    prob = model.predict_proba(feats)[0]
- 
-    return pred, prob
- 
-if __name__ == "__main__":
-
-    parser = argparse.ArgumentParser()
-
-    parser.add_argument("audio_file", type=str, help="Path to audio file (.wav)")
-
-    parser.add_argument("config", type=str, help="Path to config yaml")
-
-    parser.add_argument("artifacts", type=str, help="Path to artifacts folder")
-
-    args = parser.parse_args()
- 
-    pred, prob = predict(args.audio_file, args.config, args.artifacts)
-
-    print(f"Prediction: {pred}")
-
-    print(f"Probabilities: {prob}")
-
- 
+    return feat_dict

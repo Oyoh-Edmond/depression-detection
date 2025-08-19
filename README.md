@@ -1,62 +1,95 @@
-# Depression Detection from Voice — Baseline (Research-Only)
 
-This scaffold adds a minimal, **reproducible** pipeline to your repo for experimenting with voice-based depression *risk* classification using classical ML on acoustic features. It is designed for **offline research** only — **not** a medical device or diagnostic.
 
-> **Ethics & Disclaimer**: Voice-based screening is experimental. Do **not** use this to diagnose, triage, or replace clinicians. Obtain proper consent, follow data privacy laws, and expect dataset bias. See `#ethics` below.
+# 🎙️ Depression Detection from Voice
 
-## Quick start
+This project is uses machine learning to predict the risk of depression from short audio samples of speech.
+⚠️ **Disclaimer**: This tool is for **educational purposes only** and **not for clinical or medical use**.
+
+---
+
+## 📌 Features
+
+* Upload or record voice samples directly in the app.
+* Extracts audio features (e.g., MFCCs) using `librosa`.
+* Predicts **probability of depression (0 = low, 1 = high)** using a trained model.
+* Interactive **Gradio UI** for testing and demonstration.
+
+---
+
+## 🛠️ Installation
+
+### 1. Clone the repository
 
 ```bash
-# 1) Create a venv and install deps
-python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+git clone https://github.com/your-username/dep_voice_scaffold.git
+cd dep_voice_scaffold
+```
+
+### 2. Set up environment
+
+Install dependencies with **pip**:
+
+```bash
 pip install -r requirements.txt
-
-# 2) Prepare data
-# Expect a CSV with: file,speaker,label
-# - file: path to an audio file (wav/mp3) relative to the CSV
-# - speaker: optional speaker id for groupwise CV
-# - label: 1 = depression, 0 = control
-
-# Example: data/labels.csv
-# file,speaker,label
-# wavs/001.wav,P01,1
-# wavs/002.wav,P02,0
-
-# 3) Extract features + train
-python scripts/train.py --labels data/labels.csv --audio-root data --outdir artifacts
-
-# 4) Run inference on a single file
-python scripts/infer.py --model artifacts/model.joblib --wav some_audio.wav
-
-# 5) Try the (research) demo
-streamlit run app.py
 ```
 
-## Repo layout
+Or if you prefer **conda**:
 
-```
-.
-├── app.py
-├── configs/
-│   └── default.yaml
-├── requirements.txt
-├── scripts/
-│   ├── train.py
-│   └── infer.py
-└── src/depvoice/
-    ├── __init__.py
-    ├── data.py
-    ├── features.py
-    └── model.py
+```bash
+conda create -n depvoice python=3.10
+conda activate depvoice
+pip install -r requirements.txt
 ```
 
-## Ethics & limitations <a id="ethics"></a>
+---
 
-- **Not diagnostic**: This is a research tool only and must not be used for clinical decisions.
-- **Bias & generalization**: Results depend heavily on the dataset (microphone, language, context). Cross-speaker evaluation is critical.
-- **Privacy**: Treat voice as biometric data. Encrypt storage, restrict access, and follow local regulations (e.g., GDPR/HIPAA).
-- **Transparency**: Communicate uncertainty, expected false-positive/false-negative rates, and data provenance.
+## ▶️ Running the App
 
-## License
+Run the Gradio app:
 
-MIT
+```bash
+python app.py
+```
+
+This will launch a local web interface (usually at `http://127.0.0.1:7860/`).
+
+---
+
+## 📂 Project Structure
+
+```
+dep_voice_scaffold/
+│── app.py               # Main Gradio app
+│── requirements.txt      # Dependencies
+│── configs/
+│    └── default.yaml     # Feature extraction & model config
+│── artifacts/
+│    ├── model.pkl        # Trained model
+│    └── metrics.yaml     # Evaluation metrics (with threshold)
+│── src/
+│    └── depvoice/        # Feature extraction code
+```
+
+---
+
+## 📊 Example Output
+
+After uploading a voice file, the app will return:
+
+* **Probability scores** (Depressed vs Not Depressed)
+* **Final prediction** (based on threshold in `metrics.yaml`)
+
+---
+
+## ⚠️ Disclaimer
+
+This project is for **academic purposes only**.
+It is **not a diagnostic tool** and must not be used in clinical settings.
+
+---
+
+✨ Made with Python, Gradio, and ❤️ for research.
+
+---
+
+

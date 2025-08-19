@@ -35,3 +35,5 @@ for folder_name, label in label_map.items():
 df = pd.DataFrame(rows)
 df.to_csv(labels_out_file, index=False)
 print(f"✅ Copied {len(rows)} files and created {labels_out_file}")
+
+
