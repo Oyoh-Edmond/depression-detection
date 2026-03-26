@@ -6,7 +6,7 @@ soundfile==0.12.1
 imbalanced-learn==0.12.0
 joblib==1.4.2
 PyYAML==6.0.2
-streamlit==1.31.0
+streamlit==1.54.0
 tqdm==4.66.4
 gradio==4.31.4
 matplotlib==3.9.0
